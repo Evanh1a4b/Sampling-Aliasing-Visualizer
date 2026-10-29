@@ -2,6 +2,10 @@
 
 An educational MATLAB project for exploring how continuous-time sinusoidal signals are sampled and why aliasing occurs. The visualizer is intended to connect signals-and-systems theory with interactive plots, making it easier to understand the relationship between signal frequency, sampling rate, and the apparent frequency of sampled data.
 
+## Latest project plan
+
+Read the [complete updated plan](PLAN.md) for MATLAB R2026b and Attaway fourth edition. PLAN.md is the current plan; the Word file in this repository has not yet been synchronized with this revision.
+
 ## Planned features
 
 - Plot a smooth reference sinusoid alongside its discrete samples.
