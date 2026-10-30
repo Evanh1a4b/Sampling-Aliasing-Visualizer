@@ -1,24 +1,24 @@
 # Sampling and Aliasing Visualizer
 
-MATLAB R2026b staged learning and implementation plan
+Preparation and construction in MATLAB R2026b
 
 Revised 29 October 2026
 
 Build a tool that converts a sinusoidal function into a graph and shows how sampling changes its apparent frequency. Start with a MATLAB script, verify the numerical results, and then add a simple App Designer interface.
 
-This plan starts after you finish Signals and Systems Chapters 6 and 10. It assumes beginner MATLAB skills, not proven programming proficiency. The signals theory is within reach at that point; the main new work is arrays, plotting, functions, and debugging. Readiness checks below determine when to advance. The app has not yet been implemented or tested in MATLAB.
+Prepare the signal concepts and MATLAB skills below, then build a script, verify its calculations, and add a simple interface. No advanced DSP or additional toolbox is needed for the first version.
 
-## Preparation after Chapter 10
+## What to prepare
 
-Your Career planning sequence is Signals and Systems → selected Attaway MATLAB chapters → Holton DSP → Think DSP → Communication Systems. Keep one textbook active at a time. The visualizer is the first practical milestone before the audio analyzer and the later BPSK link.
+Software: MATLAB R2026b. Use the MATLAB Editor for scripts and functions, a Figure window for the first plots, and App Designer for the later interface. Keep the files together in the Current Folder so scripts can find their helper functions.
 
-Finish a short Signals and Systems review first: solve 3–5 varied problems on the Z-transform, region of convergence, inverse transforms, and causality/stability. Explain when evaluation on the unit circle gives the DTFT. Summarize the connection between a difference equation, transfer function, poles/zeros, and frequency response on one page. This supports later filters; a Z-transform implementation is not required in the visualizer.
+Signal concepts: amplitude, frequency, phase, Hz versus rad/s, the sampling interval Ts = 1/fs, and exact sample times n/fs. Understand why different sinusoids can produce identical samples and why the Nyquist boundary depends on phase.
 
-Review sampling selectively from material you have already studied. Be able to calculate Ts = 1/fs, distinguish Hz from rad/s, evaluate a sinusoid at n/fs, and explain the Nyquist boundary. Do not restart completed chapters or add a second active textbook.
+Programming skills: variables, vectors, indexing, linspace, element-wise arithmetic, scripts, functions, simple structures, if/elseif/else, basic loops, plotting, breakpoints, and assert. Learn how to run a saved file and interpret an error message. Z-transform calculations, FFTs, filter design and Simulink are not prerequisites.
 
-### Use Stormy Attaway as your next active book
+### MATLAB preparation and practice
 
-The following chapter names follow the edition previously inspected in Career planning. Read selected relevant material and work small exercises; this is not a requirement to finish every exercise in six chapters. Interface screenshots in the older book may differ from MATLAB R2026b.
+Use these selected sections of Stormy Attaway’s MATLAB: A Practical Introduction to Programming and Problem Solving to learn the required programming skills. Complete the small practice tasks rather than every exercise. Older interface screenshots may differ from MATLAB R2026b.
 
 | Reading order | What to learn | Evidence before moving on |
 | --- | --- | --- |
@@ -30,15 +30,15 @@ The following chapter names follow the edition previously inspected in Career pl
 | Selected Ch 6 MATLAB Programs | Functions, inputs/outputs and debugging | Move working calculations into a function and test it |
 | Ch 12 sections 12.1 and 12.5 only as needed | Plot customization and saving figures | Save a labeled demonstration figure |
 
-Start the script after Chapter 3. Learn Chapters 4–6 while improving it. Eshkabilov and Simulink remain deferred. Short MathWorks help pages are implementation references, not another concurrent textbook.
+Start the script after Chapter 3. Use selected Chapters 4–6 to add conditions, reusable functions and debugging. Consult MathWorks help when learning App Designer.
 
 ### Use three completion milestones
 
 - Milestone A — script prototype: change parameters at the top of sampling_demo.m, rerun it, and explain the signal and samples. No functions, structures, callbacks or sliders are required yet.
 
-- Milestone B — verified numerical core: extract calculateSampling.m, learn simple structure fields such as data.xs, add validation and assert checks, and document the five examples. This is the required career-study milestone.
+- Milestone B — verified numerical core: extract calculateSampling.m, learn simple structure fields such as data.xs, add validation and assert checks, and document the five examples.
 
-- Milestone C — basic interface: add numeric fields, one Update button, axes and a status label. Reuse the verified function. The interface remains a project goal, but should not block progress to Holton and the audio analyzer.
+- Milestone C — basic interface: add numeric fields, one Update button, axes and a status label. Reuse the verified function and confirm that the interface produces the same results as the script.
 
 Before App Designer, run the script from a fresh MATLAB session; explain each time vector; distinguish * from .* and ^ from .^; write and call a function; use a breakpoint; and check a result with assert. If any item fails, spend another practice session on that item before introducing callbacks.
 
@@ -50,7 +50,7 @@ Milestones A and B use one sinusoid. Set f, fs, A, phaseDeg and T at the top of 
 
 Milestone C exposes the same five parameters through numeric fields and redraws when Update is pressed. Automatic live updates, paired sliders, preset dropdowns, visibility toggles and Reset belong to an optional later polish stage.
 
-The mathematical model is x(t) = A sin(2πft + φ). Keep the first project small enough to explain and verify yourself. Quantization and anti-aliasing filters can be considered later during Holton Chapter 6, after the core passes its checks.
+The mathematical model is x(t) = A sin(2πft + φ). Keep the first version to one sinusoid so every calculation can be explained and checked. Defer quantization and anti-aliasing filters.
 
 ## 2 Organize the project into five files
 
@@ -328,33 +328,7 @@ Milestone C acceptance checks:
 
 - If sliders or presets are added later, also test synchronization, reset, visibility, repeated dragging and resizing. Do not require these checks before those features exist.
 
-## 11 Follow this build schedule
-
-The original 12–20 hour estimate was too optimistic for learning MATLAB and App Designer from the beginning. Use the estimates below for focused learning, practice and implementation. These are planning allowances, not measured completion times.
-
-| Stage | Effort | Exit requirement |
-| --- | --- | --- |
-| Signals review and setup | 2–3 h | Summary and a saved script that runs |
-| Attaway Chapters 1–3 essentials | 8–12 h | Time vectors and a labeled sine plot |
-| Milestone A script prototype | 4–6 h | Reference, samples and three sampling rates |
-| Selected Attaway Chapters 4–6 plus Milestone B | 8–12 h | Function, validation, five examples and assertions |
-| Documentation and core catch-up | 3–4 h | README, figures and rerun from fresh session |
-| Milestone C basic App Designer interface | 6–10 h | Numeric fields and Update reproduce the script |
-| Optional interface polish | 6–10 h extra | Sliders and presets tested separately |
-
-Budget 25–37 hours for preparation and the verified core, or 31–47 hours including the basic interface. At 8–10 total study hours per week, allow roughly 3–5 active weeks for the core and 4–6 active weeks through the basic interface. Exam breaks extend elapsed time. The optional polish is additional.
-
-These hours include the targeted MATLAB reading and exercises; do not add a second full textbook schedule on top. During the MATLAB block, use roughly 4–5 hours for reading/worked examples, 2 hours for targeted exercises, and 2–3 hours for building and checking. The earlier 8–10 hours/week is a planning assumption; if only 4–5 hours/week is available, allow roughly 7–12 active weeks through the basic interface.
-
-### Calendar fit
-
-Career planning tentatively placed Attaway on November 23–December 11, 2026, an exam/recovery pause on December 12–January 2, and Holton Chapter 6 on January 3–16, 2027. Use those as provisional windows, not proof of readiness. Aim for the basic script in the Attaway window; finish any remaining selected MATLAB material before opening Holton. Move later dates if Chapter 10 or programming practice takes longer.
-
-During Holton Chapter 6, use the existing script for sampling experiments and finish the verified core if needed. Do not force the full GUI into the same two-week period. If interface work exceeds its allowance or threatens the next DFT/FFT block, freeze the script release, continue the career-study sequence, and return to the interface in a separate project block.
-
-If you are stuck for two focused sessions, reduce the problem to one fixed sinusoid and one plot; inspect vector sizes and sample times. Resume one feature at a time. Readiness is demonstrated by the exit checks, not by the number of pages read.
-
-## 12 Deliver the core before polishing the interface
+## 11 Finish and document the visualizer
 
 The README should contain:
 
@@ -376,9 +350,9 @@ The README should contain:
 
 For Milestone B, share the script, numerical function, verification script and README together. After Milestone C, include the .mlapp in that same folder. Packaging is optional. If packaging later, use the R2026b workflow rather than older instructions for creating new .mlappinstall files [3].
 
-Milestone B is complete when another MATLAB user can run the script and checks and reproduce all five cases by editing the documented parameters. Milestone C is complete when the same cases can be reproduced through numeric controls and Update. The core is a valid first portfolio project even before interface polish.
+Milestone B is complete when another MATLAB user can run the script and checks and reproduce all five cases by editing the documented parameters. Milestone C is complete when the same cases can be reproduced through numeric controls and Update.
 
-Your first action after Chapter 10 is the short review and Attaway Chapter 1. Your first coding milestone after Chapter 3 is one reference sine plot with exact sample markers. Extract calculateSampling.m only after that script works. Continue afterward toward Holton DFT/FFT, the audio analyzer, filtering and the later verified BPSK link.
+Begin with one reference sine plot and exact sample markers. Add the alias curve, extract and verify the numerical function, and then connect the same function to App Designer. Add sliders or presets only after the basic interface passes its checks.
 
 ## References
 
@@ -393,5 +367,3 @@ https://www.mathworks.com/help/matlab/ref/matlab.apputil.package.html
 
 [4] MathWorks App Designer introductory tutorial
 https://www.mathworks.com/help/matlab/creating_guis/create-a-simple-app-or-gui-using-app-designer.html
-
-Planning basis: the revised visualizer plan agreed in this chat on October 26, 2026. Updated October 29, 2026 to target MATLAB R2026b. The three milestones, beginner preparation, one-book-at-a-time approach, readiness checks, and 31–47 hour estimate are retained. R2026b is the target environment; MATLAB execution and compatibility testing are still pending.

@@ -6,10 +6,10 @@ A tool to convert a sinusoidal function into a graph, show its discrete samples,
 
 ## Latest plan
 
-- [Complete implementation and learning plan](PLAN.md)
+- [Preparation and construction plan](PLAN.md)
 - [Word document](Sampling%20and%20Aliasing%20Visualizer%20Plan.docx)
 
-Both versions follow the revised visualizer plan agreed in this chat on October 26, updated on October 29, 2026 for R2026b. The Word file and PLAN.md contain the same plan. This update preserves the agreed project scope and milestones rather than substituting a separate career roadmap.
+The Word document and PLAN.md contain the same preparation checklist and build instructions.
 
 ## Build in three milestones
 
@@ -21,10 +21,10 @@ Sliders, live updates, presets, Reset, and graphics-handle optimization are opti
 
 ## Preparation
 
-- Finish the planned Signals and Systems Chapter 10 work and short review; understand sinusoidal signals, frequency units, exact sampling times, the Nyquist boundary, and aliasing.
+- Understand sinusoidal signals, frequency units, exact sampling times, the Nyquist boundary, and aliasing.
 - Use selected Attaway Chapters 1–3 for variables, vectors, scripts, and plots; start building after Chapter 3.
 - Use selected Chapters 4–6 for conditions, loops/vectorization, functions, and debugging. Consult plotting Sections 12.1 and 12.5 as needed.
-- Keep one textbook active at a time. Learn `.*`, `./`, `.^`, function inputs/outputs, simple structures, breakpoints, and `assert` before adding the interface.
+- Learn `.*`, `./`, `.^`, function inputs/outputs, simple structures, breakpoints, and `assert` before adding the interface.
 - Base MATLAB is sufficient for the core. FFTs, filters, Simulink, hardware, arbitrary function entry, and general reconstruction are deferred.
 
 ## Mathematics
@@ -83,13 +83,8 @@ assert(max(abs(data.xs - data.xsAlias)) < 1e-10);
 
 This is the planned acceptance check; it cannot run until the function is implemented. Record the actual MATLAB release and results when testing is performed.
 
-## Workload and completion
+## Completion checks
 
-- Preparation and verified core: **25–37 hours**.
-- Basic interface: **6–10 additional hours**.
-- Total through the basic interface: **31–47 hours**, approximately **4–6 active weeks at 8–10 hours/week**.
-- Optional interface polish: **6–10 additional hours**.
+The core is complete when a fresh MATLAB session can run the demonstration and checks and reproduce all five examples. The basic interface is complete when numeric fields and Update reproduce those same results.
 
-The estimates include targeted MATLAB reading and exercises. Time to finish Signals and Systems and exam breaks is additional. At 4–5 hours/week, allow roughly 7–12 active weeks through the basic interface. Use readiness checks rather than treating calendar dates as deadlines.
-
-The core is complete when a fresh MATLAB session can run the demonstration and checks and reproduce all five examples. The basic interface is complete when numeric fields and Update reproduce those same results. Keep the verified script release usable if interface work takes longer.
+Document the parameter units, equations, how to run the files, five example figures, and limitations. The sample-equivalent sinusoid illustrates sampling ambiguity rather than general reconstruction.
