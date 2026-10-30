@@ -1,89 +1,95 @@
 # Sampling / Aliasing Visualizer
 
-An educational MATLAB project for exploring how continuous-time sinusoidal signals are sampled and why aliasing occurs. The visualizer is intended to connect signals-and-systems theory with interactive plots, making it easier to understand the relationship between signal frequency, sampling rate, and the apparent frequency of sampled data.
+A tool to convert a sinusoidal function into a graph, show its discrete samples, and explain sampling and aliasing.
 
-## Latest project plan
+**Target: MATLAB R2026b. Status: planning and development; MATLAB implementation and testing are not yet complete.**
 
-Read the [complete updated plan](PLAN.md) for MATLAB R2026b and Attaway fourth edition. PLAN.md is the current plan; the Word file in this repository has not yet been synchronized with this revision.
+## Latest plan
 
-## Planned features
+- [Complete implementation and learning plan](PLAN.md)
+- [Word document](Sampling%20and%20Aliasing%20Visualizer%20Plan.docx)
 
-- Plot a smooth reference sinusoid alongside its discrete samples.
-- Adjust signal frequency, amplitude, phase, and sampling rate.
-- Compare sampling above, at, and below the Nyquist rate.
-- Display the alias frequency and an alias-equivalent sinusoid that passes through the same sample points.
-- Explore phase-dependent behavior at the Nyquist boundary.
+Both versions follow the revised visualizer plan agreed in this chat on October 26, updated on October 29, 2026 for R2026b. The Word file and PLAN.md contain the same plan. This update preserves the agreed project scope and milestones rather than substituting a separate career roadmap.
 
-## How it works
+## Build in three milestones
 
-For a sinusoidal signal,
+1. **Script prototype:** after Attaway Chapter 3, create `sampling_demo.m`. Start with one sine wave and exact sample markers; change parameters in the script and rerun.
+2. **Verified numerical core:** after selected Chapters 4–6, extract `calculateSampling.m`, add `verifySampling.m`, validate inputs, and document the five teaching examples. This is the first complete learning milestone.
+3. **Basic interface:** create `SamplingVisualizer.mlapp` in App Designer with numeric fields, an Update button, axes, and a status label. Reuse the verified calculations.
 
-```text
-x(t) = A sin(2π f t + φ)
+Sliders, live updates, presets, Reset, and graphics-handle optimization are optional later polish. A separate website or host application is not required: MATLAB supplies Figure windows and App Designer.
+
+## Preparation
+
+- Finish the planned Signals and Systems Chapter 10 work and short review; understand sinusoidal signals, frequency units, exact sampling times, the Nyquist boundary, and aliasing.
+- Use selected Attaway Chapters 1–3 for variables, vectors, scripts, and plots; start building after Chapter 3.
+- Use selected Chapters 4–6 for conditions, loops/vectorization, functions, and debugging. Consult plotting Sections 12.1 and 12.5 as needed.
+- Keep one textbook active at a time. Learn `.*`, `./`, `.^`, function inputs/outputs, simple structures, breakpoints, and `assert` before adding the interface.
+- Base MATLAB is sufficient for the core. FFTs, filters, Simulink, hardware, arbitrary function entry, and general reconstruction are deferred.
+
+## Mathematics
+
+```matlab
+phi = deg2rad(phaseDeg);
+n = 0:floor(T*fs);
+ts = n/fs;
+xs = A*sin(2*pi*f*ts + phi);
+
+fSigned = f - fs*round(f/fs);
+fAlias = abs(fSigned);
+xsAlias = A*sin(2*pi*fSigned*ts + phi);
 ```
 
-samples are evaluated at exact sampling times:
+Generate a separate dense time vector for the reference curve. Evaluate samples at exact `ts`; do not select the nearest reference-curve points.
 
-```text
-t[n] = n / fs
-x[n] = A sin(2π f n / fs + φ)
-```
+Use `fSigned` to draw the sample-equivalent sinusoid and display `fAlias` as its frequency magnitude. For 7 Hz at 10 samples/s, these are −3 Hz and 3 Hz. The negative sign preserves agreement with the original samples at the unchanged phase. MATLAB `round` rounds to the nearest integer, with halfway values rounded away from zero.
 
-Here, `A` is amplitude, `f` is signal frequency in Hz, `φ` is phase in radians, and `fs` is the sampling rate in samples per second.
+The dashed curve illustrates a sinusoid consistent with the samples; it is not a general reconstruction algorithm. At the Nyquist boundary, phase matters and the samples can all be zero.
 
-The signed alias frequency and its magnitude are calculated as:
+## Planned files
 
-```text
-fSigned = f - fs × round(f / fs)
-fAlias  = |fSigned|
-```
+These are implementation targets, not claims that executable code is already available:
 
-The signed value is used when plotting the alias-equivalent sinusoid so that its phase matches the samples. For example, a 7 Hz sinusoid sampled at 10 samples per second has a signed alias frequency of −3 Hz and an alias-frequency magnitude of 3 Hz.
+| File | Purpose |
+| --- | --- |
+| `sampling_demo.m` | First script and later function-based demonstration |
+| `calculateSampling.m` | Validated numerical calculations |
+| `verifySampling.m` | Known-case assertions and edge checks |
+| `SamplingVisualizer.mlapp` | Basic App Designer interface after verification |
+| `README.md` | Project overview and eventual run instructions |
 
-For an ideally band-limited signal with highest frequency `fmax`, a sampling rate strictly greater than `2 × fmax` avoids spectral overlap. Sampling exactly at the boundary requires care: a sinusoid's samples can depend strongly on phase and may all be zero.
+Retain `.mlapp` for the initial interface. R2026b also supports plain-text App Designer apps, but changing formats is not required for this beginner project. See [App Designer settings](https://www.mathworks.com/help/matlab/creating_guis/app-designer-preferences.html).
 
-The alias-equivalent curve illustrates sampling ambiguity; it is not a general-purpose signal reconstruction algorithm.
+## Verification targets
 
-## Planned implementation
+Use amplitude 1 and duration 1 second:
 
-- **Environment:** MATLAB R2026b (base MATLAB; no additional toolboxes required for the core)
-- **Learning reference:** Stormy Attaway, *MATLAB: A Practical Introduction to Programming and Problem Solving*, fourth edition. Follow selected Chapters 1–6 and plotting Sections 12.1 and 12.5; older screenshots differ from R2026b.
-- **Interface:** Start with an ordinary MATLAB script; add a basic App Designer interface after numerical verification.
-- **Approach:** Separate sampling calculations from plotting and UI callbacks to make the numerical behavior easier to verify.
-
-## Build milestones
-
-1. **Script prototype:** Create `sampling_demo.m` after Attaway Chapter 3. Plot the reference sinusoid and exact samples, then add the sample-equivalent curve.
-2. **Verified numerical core:** After selected Chapters 4–6, extract `calculateSampling.m`, add `verifySampling.m`, validate inputs, and check sample equivalence across several phases. This is the required first project milestone.
-3. **Basic interface:** Create `SamplingVisualizer.mlapp` with numeric fields, an Update button, axes, and a status label. Reuse the verified numerical function. Sliders and presets are optional later additions.
-
-Use ordinary code scripts for the first version. R2026b's plain-text Live Script default does not require changing this approach. Keep the initial app in `.mlapp` format; the new plain-text app format is optional.
-
-## Study schedule
-
-Keep one textbook active at a time and budget 8–10 total study hours per week, including coding.
-
-- Finish Signals and Systems Chapters 6 and 10 first; Chapters 5 and 9 are already completed.
-- **November 23–December 11, 2026:** Selected Attaway fourth-edition reading and the script prototype.
-- **December 12–January 2:** Exam and recovery pause.
-- **January 3–16, 2027:** Holton Chapter 6, sampling experiments, and completion of the verified core if needed.
-- Continue to Holton DFT/FFT, the audio analyzer, filtering, and the later BPSK project. Finish any remaining selected Attaway material before opening Holton; move dates if needed.
-- Allow **25–37 hours** for preparation and the verified core, or **31–47 hours** including the basic interface. These totals include targeted reading and exercises. Interface work should not delay the next study block.
-
-## Planned verification
-
-Use amplitude 1 and duration 1 second for these cases:
-
-| Signal frequency | Sampling rate | Phase | Expected observation |
+| Signal | Sampling rate | Phase | Expected result |
 | --- | --- | --- | --- |
 | 3 Hz | 20 samples/s | 0° | Apparent frequency 3 Hz |
-| 7 Hz | 10 samples/s | 0° | Signed alias −3 Hz; magnitude 3 Hz |
+| 7 Hz | 10 samples/s | 0° | Signed frequency −3 Hz; magnitude 3 Hz |
 | 5 Hz | 10 samples/s | 0° | Samples approximately zero |
 | 5 Hz | 10 samples/s | 90° | Samples alternate +1 and −1 |
 | 10 Hz | 10 samples/s | 30° | Samples approximately 0.5 |
 
-Check that original and sample-equivalent values agree within numerical tolerance. Also test noninteger duration times sampling rate, zero amplitude, zero frequency, and invalid inputs. Record the actual MATLAB release and results when checks are run; R2026b is the target, not a claim of completed testing.
+Also check nonzero phases, 27 Hz at 10 samples/s, zero amplitude, zero frequency, noninteger `T*fs`, and invalid inputs. The original and equivalent values must agree at sample times within numerical tolerance.
 
-## Project status
+```matlab
+data = calculateSampling(7,10,1,0,1);
+assert(abs(data.fAlias - 3) < 1e-10);
+assert(abs(data.fSigned + 3) < 1e-10);
+assert(max(abs(data.xs - data.xsAlias)) < 1e-10);
+```
 
-The project is in the planning and development stage. The features above describe the intended scope; implementation and usage instructions will be added as the application is developed.
+This is the planned acceptance check; it cannot run until the function is implemented. Record the actual MATLAB release and results when testing is performed.
+
+## Workload and completion
+
+- Preparation and verified core: **25–37 hours**.
+- Basic interface: **6–10 additional hours**.
+- Total through the basic interface: **31–47 hours**, approximately **4–6 active weeks at 8–10 hours/week**.
+- Optional interface polish: **6–10 additional hours**.
+
+The estimates include targeted MATLAB reading and exercises. Time to finish Signals and Systems and exam breaks is additional. At 4–5 hours/week, allow roughly 7–12 active weeks through the basic interface. Use readiness checks rather than treating calendar dates as deadlines.
+
+The core is complete when a fresh MATLAB session can run the demonstration and checks and reproduce all five examples. The basic interface is complete when numeric fields and Update reproduce those same results. Keep the verified script release usable if interface work takes longer.
