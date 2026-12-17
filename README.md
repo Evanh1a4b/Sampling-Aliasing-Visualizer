@@ -2,7 +2,9 @@
 
 An interactive MATLAB App Designer project for exploring how uniform sampling changes the apparent frequency of a sinusoidal signal. Compare the original waveform, exact sample values, and a sample-equivalent sinusoid while changing frequency, sampling rate, amplitude, phase, and duration.
 
-**Status:** First working version implemented, with numerical checks and manual app checks confirmed by the author.
+![A 7 Hz signal sampled at 10 samples per second with its −3 Hz equivalent](https://raw.githubusercontent.com/Evanh1a4b/Sampling-Aliasing-Visualizer/Final-Version/preview.png)
+
+The app arranges the controls and plot in a grid at startup. Run it to see the finished layout. App Designer’s Design View shows the original component positions.
 
 > **Where to find the code:** The MATLAB implementation is in [`SAV Matlab` on the `Final-Version` branch](https://github.com/Evanh1a4b/Sampling-Aliasing-Visualizer/tree/Final-Version/SAV%20Matlab). The `main` branch contains this project overview and the original planning documents.
 
@@ -51,7 +53,7 @@ Change the numeric inputs, then click **Update**. Choose an item from **Load exa
 
 **Reset** restores a 3 Hz signal sampled at 20 samples/s, amplitude 1, phase 0°, and duration 1 second.
 
-**Export Plot** saves the currently displayed axes as a PNG. Click Update before exporting changed input values. Separate interface labels and controls are not included in the exported image.
+**Export PNG** saves the currently displayed axes as a PNG. Click Update before exporting changed input values. Separate interface labels and controls are not included in the exported image.
 
 | Parameter | Meaning | Supported range |
 | --- | --- | --- |
@@ -63,7 +65,7 @@ Change the numeric inputs, then click **Update**. Choose an item from **Load exa
 
 These are project operating limits, not mathematical limits on sampling.
 
-In the app, the **blue solid curve** is the original signal, the **green dashed curve** is the sample-equivalent sinusoid, and the **red markers** are the samples. Some learning scripts use different colors; refer to their legends.
+In the app, the **blue solid curve** is the original signal, the **teal dashed curve** is the sample-equivalent sinusoid, and the **orange markers** are the samples. Some learning scripts use different colors; refer to their legends.
 
 ## Five teaching examples
 
@@ -137,7 +139,7 @@ Passed 42 sample-equivalence checks.
 All tests passed.
 ```
 
-The author confirmed the corrected checks and Nyquist preset during development. The numerical script does not test the GUI automatically: also check all five presets, Update, Reset, startup, and PNG export in MATLAB.
+MATLAB R2026b passed the numerical checks and a separate automated check of startup, preset selection, Update, Reset, and PNG rendering. To check the interface, try all five presets, Update, Reset, startup, and PNG export in MATLAB.
 
 ## Scope and limitations
 
